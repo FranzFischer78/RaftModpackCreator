@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 
 namespace ModpacksMod
 {
-    /// <summary>Everything the mod draws: the page in the loader menu, the world window and the dialogs.</summary>
     public class Interface : MonoBehaviour
     {
         // Above the menus of Raft and the loader. Unity's highest value for them is 32767.

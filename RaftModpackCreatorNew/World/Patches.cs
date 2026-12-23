@@ -130,7 +130,7 @@ namespace ModpacksMod
         }
     }
 
-    // The next three remember how the player joined, to offer it again once the mods are there.
+    // The join patches below remember how the player joined, so ServerJoin can repeat it once the mods are there.
 
     [HarmonyPatch(typeof(ServersPage), "ConnectToServer")]
     static class ServerListPatch

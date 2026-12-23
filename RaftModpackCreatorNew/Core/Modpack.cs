@@ -5,7 +5,6 @@ using Newtonsoft.Json;
 
 namespace ModpacksMod
 {
-    /// <summary>How the mods of a modpack reach other players.</summary>
     public enum Sharing
     {
         /// <summary>The file only lists the mods. They are downloaded from RaftModding.</summary>
@@ -15,7 +14,6 @@ namespace ModpacksMod
         Included
     }
 
-    /// <summary>One mod that a modpack or a world needs.</summary>
     public class ModEntry
     {
         [JsonProperty("slug")] public string Slug;
@@ -109,7 +107,6 @@ namespace ModpacksMod
 
     public static class Versions
     {
-        /// <summary>True if <paramref name="installed"/> is older than <paramref name="wanted"/>.</summary>
         public static bool IsOlder(string installed, string wanted)
         {
             return Compare(installed, wanted) < 0;

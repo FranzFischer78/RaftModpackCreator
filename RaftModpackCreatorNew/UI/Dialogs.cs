@@ -14,7 +14,6 @@ namespace ModpacksMod
         CancellationToken Cancelled { get; }
     }
 
-    /// <summary>Boxes in the middle of the screen: questions, messages and progress.</summary>
     public static class Dialogs
     {
         static VisualElement parent;
@@ -32,7 +31,6 @@ namespace ModpacksMod
             onEscape.Clear();
         }
 
-        /// <summary>Shows a box and waits for the answer.</summary>
         /// <param name="items">Lines for the list in the box, or null.</param>
         /// <returns>The number of the pressed button, starting at 0. Escape counts as the last button.</returns>
         public static Task<int> Ask(string title, string message, ICollection<string> items, params string[] buttons)

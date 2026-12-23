@@ -8,7 +8,6 @@ using UnityEngine;
 
 namespace ModpacksMod
 {
-    /// <summary>Creates, loads and unloads modpacks, and switches to the mods of a world.</summary>
     public class ModpackManager
     {
         class LoadedModpack
@@ -26,10 +25,8 @@ namespace ModpacksMod
 
         public readonly ModInstaller Installer;
 
-        /// <summary>The list of modpacks or their state changed.</summary>
         public event Action Changed;
 
-        /// <summary>True while mods are being installed, loaded or unloaded.</summary>
         public bool IsBusy { get; private set; }
 
         public ModpackManager(SavedState state, string dataFolder, IDictionary<string, byte[]> template)
@@ -85,9 +82,6 @@ namespace ModpacksMod
             return Modpacks.Find(m => Slugs.Same(m.Slug, slug));
         }
 
-        // ---- Editing ----
-
-        /// <summary>Saves a new or changed modpack to the mods folder.</summary>
         /// <param name="original">The modpack before the changes, or null if it is new.</param>
         public Task<bool> Save(Modpack modpack, Modpack original)
         {
@@ -145,7 +139,6 @@ namespace ModpacksMod
             });
         }
 
-        /// <summary>Downloads a public modpack and adds it to the mods folder.</summary>
         /// <returns>The new modpack, or null if it didn't work.</returns>
         public async Task<Modpack> InstallPublic(PublicModpack item)
         {
@@ -205,8 +198,6 @@ namespace ModpacksMod
                 result = name + " copy " + i;
             return result;
         }
-
-        // ---- Loading ----
 
         /// <returns>True if the modpack is loaded or will be after a restart.</returns>
         public Task<bool> Load(Modpack modpack)
@@ -320,8 +311,6 @@ namespace ModpacksMod
             }
         }
 
-        // ---- The loader's own mod list ----
-
         /// <summary>The player pressed Load on a modpack in the loader's mod list.</summary>
         public async void OnModpackFileLoaded(string fileName)
         {
@@ -353,8 +342,6 @@ namespace ModpacksMod
                 Debug.LogException(e);
             }
         }
-
-        // ---- Worlds and servers ----
 
         /// <summary>Loads these mods and unloads all others.</summary>
         /// <param name="turnedOff">Permanent mods that must not run.</param>

@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 
 namespace ModpacksMod
 {
-    /// <summary>A modpack in the public Google Drive folder.</summary>
     public class PublicModpack
     {
         public string Id;

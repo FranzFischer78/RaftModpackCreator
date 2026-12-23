@@ -54,7 +54,6 @@ namespace ModpacksMod
         }
     }
 
-    /// <summary>A mod that can be ticked in a list.</summary>
     public class ModChoice
     {
         public ModEntry Mod;
@@ -64,7 +63,6 @@ namespace ModpacksMod
         public string Note;
     }
 
-    /// <summary>The searchable list of mods with checkboxes.</summary>
     public class ModPicker
     {
         readonly ScrollView list;

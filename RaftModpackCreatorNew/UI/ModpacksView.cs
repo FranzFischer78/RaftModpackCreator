@@ -31,7 +31,6 @@ namespace ModpacksMod
         void OpenPublicFolder();
     }
 
-    /// <summary>The Modpacks page in the loader menu: my modpacks, public modpacks and the editor.</summary>
     public class ModpacksView
     {
         readonly IModpacksActions actions;
@@ -108,8 +107,6 @@ namespace ModpacksMod
             });
         }
 
-        // ---- Lists ----
-
         public void ShowTab(bool isPublic)
         {
             showsPublic = isPublic;
@@ -126,7 +123,6 @@ namespace ModpacksMod
                 Refresh();
         }
 
-        /// <summary>Shows the current state of the modpacks.</summary>
         public void Refresh()
         {
             list.Clear();
@@ -218,8 +214,6 @@ namespace ModpacksMod
 
             Refresh();
         }
-
-        // ---- Editor ----
 
         void ShowEditor(bool visible)
         {

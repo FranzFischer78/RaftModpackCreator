@@ -49,7 +49,6 @@ namespace ModpacksMod
             return profile.Mods == null ? "Select mods" : "Mods: " + profile.Mods.Count + " selected";
         }
 
-        /// <summary>Called when the player starts a world.</summary>
         /// <param name="start">Starts the world again once the mods are ready.</param>
         /// <returns>True if the world can start right now.</returns>
         public bool OnStart(string world, WorldProfile profile, Action start)

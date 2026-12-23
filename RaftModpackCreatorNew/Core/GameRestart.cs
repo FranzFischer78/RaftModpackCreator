@@ -7,7 +7,6 @@ using System.Text.RegularExpressions;
 
 namespace ModpacksMod
 {
-    /// <summary>Starts Raft again with the mod loader once the running game has closed.</summary>
     public static class GameRestart
     {
         // The mod loader starts with the game if this is set, even without its launcher.
@@ -27,7 +26,6 @@ namespace ModpacksMod
                 file = raft.MainModule.FileName;
             }
 
-            // Checks twice a second for up to two minutes. Raft is only started again once the old process is gone.
             var script = "$ErrorActionPreference = 'SilentlyContinue'; "
                 + "for ($i = 0; $i -lt 240 -and (Get-Process -Id " + id + "); $i++) { Start-Sleep -Milliseconds 500 }; "
                 + "if (-not (Get-Process -Id " + id + ")) "
@@ -44,7 +42,7 @@ namespace ModpacksMod
             }
         }
 
-        // PowerShell ends a text at any of these quotes unless they are doubled.
+        // PowerShell treats curly quotes like straight ones, so all of them have to be doubled.
         static string Text(string value)
         {
             return "'" + Regex.Replace(value, "['\u2018-\u201B]", "$0$0") + "'";

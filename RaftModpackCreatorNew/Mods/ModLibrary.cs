@@ -85,7 +85,6 @@ namespace ModpacksMod
                 await Task.Yield();
         }
 
-        /// <summary>Reads the mods folder again.</summary>
         public static async Task Refresh()
         {
             await WhenReady();

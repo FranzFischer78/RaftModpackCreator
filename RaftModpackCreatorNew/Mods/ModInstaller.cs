@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 
 namespace ModpacksMod
 {
-    /// <summary>A mod that has to be installed or updated first.</summary>
     public class ModNeed
     {
         public ModEntry Mod;
@@ -30,7 +29,6 @@ namespace ModpacksMod
         public bool NeedsRestart;
     }
 
-    /// <summary>Puts mods into the mods folder and takes permanent ones out again.</summary>
     public class ModInstaller
     {
         readonly SavedState state;

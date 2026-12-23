@@ -6,10 +6,8 @@ using Newtonsoft.Json;
 
 namespace ModpacksMod
 {
-    /// <summary>The mods a world uses.</summary>
     public class WorldProfile
     {
-        /// <summary>Use the mods of this modpack.</summary>
         [JsonProperty("modpack", NullValueHandling = NullValueHandling.Ignore)] public string Modpack;
 
         /// <summary>Use exactly these mods. Null if the player didn't pick any.</summary>
@@ -31,7 +29,6 @@ namespace ModpacksMod
         [JsonProperty("to")] public string To;
     }
 
-    /// <summary>Everything the mod remembers between sessions.</summary>
     public class SavedState
     {
         [JsonProperty("worlds")]

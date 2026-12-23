@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 
 namespace ModpacksMod
 {
-    /// <summary>The window where the player picks the mods for a world.</summary>
     public class WorldModsView
     {
         const string CurrentMods = "current";

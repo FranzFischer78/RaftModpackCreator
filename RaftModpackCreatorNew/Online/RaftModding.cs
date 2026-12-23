@@ -7,7 +7,6 @@ using Newtonsoft.Json.Linq;
 
 namespace ModpacksMod
 {
-    /// <summary>A version of a mod on raftmodding.com.</summary>
     public class OnlineVersion
     {
         public string Version;

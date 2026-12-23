@@ -13,7 +13,6 @@ using Steamworks;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-/// <summary>Starts the parts of the mod and connects them to the loader.</summary>
 public class Modpacks : Mod, IModpacksActions
 {
     const string HarmonyId = "com.franzfischer78.modpacks";
@@ -108,7 +107,7 @@ public class Modpacks : Mod, IModpacksActions
         Debug.LogWarning("[Modpacks] " + text);
     }
 
-    // ---- Called by the code inside modpack files, see ModpackTemplate/Modpack.cs.txt ----
+    // Called by the code inside modpack files, see ModpackTemplate/Modpack.cs.txt
 
     public void OnModpackFileLoaded(string fileName)
     {
@@ -119,8 +118,6 @@ public class Modpacks : Mod, IModpacksActions
     {
         manager.OnModpackFileUnloaded(fileName);
     }
-
-    // ---- World window ----
 
     public static void OpenWorldMods(string world, WorldProfile profile, Action<WorldProfile> save)
     {
@@ -149,8 +146,6 @@ public class Modpacks : Mod, IModpacksActions
                 choices.Add(new ModChoice { Mod = mod, Note = note, Selected = selected.Any(s => Slugs.Same(s.Slug, mod.Slug)) });
         }
     }
-
-    // ---- Modpacks page ----
 
     List<Modpack> IModpacksActions.Modpacks => manager.Modpacks;
 
