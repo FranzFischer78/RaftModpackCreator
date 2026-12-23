@@ -21,7 +21,9 @@ A [Raft](https://store.steampowered.com/app/648800/Raft/) mod for bundling your 
 
 **Unloading a modpack** unloads the mods it loaded. Mods that were already running, or that another loaded modpack needs, stay loaded.
 
-**Permanent mods** can't be switched while Raft is running. If a modpack brings new ones, a box asks you to restart, and its button restarts Raft together with the mod loader. Such a modpack then loads by itself every time Raft starts, until you unload it.
+**Permanent mods** can't be switched while Raft is running. If a modpack brings new ones, a box asks you to restart, and its button restarts Raft together with the mod loader and then finishes loading the modpack.
+
+Otherwise, modpacks don't load by themselves when Raft starts. Their permanent mods do, because the mod loader starts those together with Raft. To turn them off again, unload the modpack. If it isn't loaded, load it first.
 
 ### Sharing
 

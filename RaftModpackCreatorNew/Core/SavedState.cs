@@ -34,10 +34,8 @@ namespace ModpacksMod
         [JsonProperty("worlds")]
         public Dictionary<string, WorldProfile> Worlds = new Dictionary<string, WorldProfile>();
 
-        /// <summary>
-        /// Loaded modpacks with permanent mods. Their permanent mods start with Raft, so the rest has to as well.
-        /// </summary>
-        [JsonProperty("keepLoaded")] public List<string> KeepLoaded = new List<string>();
+        /// <summary>Modpacks to load once at the next start, because the player pressed "Restart now".</summary>
+        [JsonProperty("loadAfterRestart")] public List<string> LoadAfterRestart = new List<string>();
 
         /// <summary>Permanent mods that were installed or turned on by a modpack or world.</summary>
         [JsonProperty("permanentMods")] public List<string> PermanentMods = new List<string>();

@@ -66,11 +66,11 @@ public class Modpacks : Mod, IModpacksActions
         harmony = new Harmony(HarmonyId);
         harmony.PatchAll(typeof(Modpacks).Assembly);
 
-        var restore = manager.Restore();
-        while (!restore.IsCompleted)
+        var loading = manager.ContinueAfterRestart();
+        while (!loading.IsCompleted)
             yield return null;
-        if (restore.IsFaulted)
-            Debug.LogException(restore.Exception);
+        if (loading.IsFaulted)
+            Debug.LogException(loading.Exception);
         content.Page.Refresh();
         Log("Ready.");
     }

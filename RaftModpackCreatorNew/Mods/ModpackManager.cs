@@ -199,7 +199,7 @@ namespace ModpacksMod
             return result;
         }
 
-        /// <returns>True if the modpack is loaded or will be after a restart.</returns>
+        /// <returns>True if the modpack is loaded, even if some of its mods still need a restart.</returns>
         public Task<bool> Load(Modpack modpack)
         {
             return Run("Loading " + modpack.Name, async progress =>
@@ -231,9 +231,6 @@ namespace ModpacksMod
                     startedByModpack.Add(mod.Slug);
                 loaded[modpack.Slug] = new LoadedModpack { Modpack = modpack, Mods = modpack.Mods.ToList() };
 
-                var hasPermanentMods = modpack.Mods.Any(m => state.PermanentMods.Contains(m.Slug, StringComparer.OrdinalIgnoreCase));
-                if ((hasPermanentMods || start.NeedsRestart.Count > 0) && !state.KeepLoaded.Contains(modpack.Slug))
-                    state.KeepLoaded.Add(modpack.Slug);
                 state.Save();
 
                 // Shows the modpack as running in the loader's own mod list. A 1.3 file would run its own old code instead.
@@ -242,7 +239,7 @@ namespace ModpacksMod
 
                 progress.Close();
                 if (start.NeedsRestart.Count > 0)
-                    await AskForRestart("These mods can only be started together with Raft:", start.NeedsRestart);
+                    await AskForRestart("These mods can only be started together with Raft:", start.NeedsRestart, loaded.Keys);
                 return true;
             });
         }
@@ -260,7 +257,6 @@ namespace ModpacksMod
                 }
 
                 loaded.Remove(modpack.Slug);
-                state.KeepLoaded.RemoveAll(s => Slugs.Same(s, modpack.Slug));
 
                 var stuck = new List<string>();
                 var needsRestart = new List<string>();
@@ -289,26 +285,23 @@ namespace ModpacksMod
                 if (stuck.Count > 0)
                     await Dialogs.Ask("Still loaded", "These mods can't be unloaded right now:", stuck, "OK");
                 if (needsRestart.Count > 0)
-                    await AskForRestart("These mods keep running until Raft is restarted:", needsRestart);
+                    await AskForRestart("These mods keep running until Raft is restarted:", needsRestart, loaded.Keys);
                 return true;
             });
         }
 
-        /// <summary>Loads the modpacks again that were loaded when Raft was closed and contain permanent mods.</summary>
-        public async Task Restore()
+        /// <summary>Loads the modpacks again that were loaded when the player pressed "Restart now".</summary>
+        public async Task ContinueAfterRestart()
         {
             await ModLibrary.WhenReady();
-            foreach (var slug in state.KeepLoaded.ToList())
-            {
-                var modpack = Find(slug);
-                if (modpack == null)
-                {
-                    state.KeepLoaded.Remove(slug);
-                    state.Save();
-                }
-                else
-                    await Load(modpack);
-            }
+            var slugs = state.LoadAfterRestart ?? new List<string>();
+            if (slugs.Count == 0)
+                return;
+
+            state.LoadAfterRestart = new List<string>();
+            state.Save();
+            foreach (var modpack in slugs.Select(Find).Where(m => m != null))
+                await Load(modpack);
         }
 
         /// <summary>The player pressed Load on a modpack in the loader's mod list.</summary>
@@ -490,7 +483,8 @@ namespace ModpacksMod
             }
         }
 
-        async Task AskForRestart(string message, List<string> mods)
+        /// <param name="loadAfterwards">Modpacks to load after the restart. Worlds don't need this, they load their own mods.</param>
+        async Task AskForRestart(string message, List<string> mods, IEnumerable<string> loadAfterwards = null)
         {
             if (await Dialogs.Ask("Restart Raft", message, mods, "Restart now", "Later") != 0)
                 return;
@@ -506,6 +500,7 @@ namespace ModpacksMod
                 return;
             }
 
+            state.LoadAfterRestart = (loadAfterwards ?? new string[0]).ToList();
             state.RunMoves(text => Debug.LogWarning("[Modpacks] " + text));
             Application.Quit();
         }
