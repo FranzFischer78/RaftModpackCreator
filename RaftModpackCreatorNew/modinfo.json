@@ -11,5 +11,12 @@
   "requiredByAllPlayers": false,
   "updateUrl": "https://www.raftmodding.com/api/v1/mods/modpacks/version.txt",
   "isModPermanent": true,
+  "modSettings": [
+    {
+      "name": "info",
+      "type": "text",
+      "text": "Your modpacks are in the menu of the mod loader (F9)."
+    }
+  ],
   "excludedFiles": []
 }

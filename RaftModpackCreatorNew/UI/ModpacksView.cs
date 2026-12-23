@@ -23,6 +23,12 @@ namespace ModpacksMod
         Task Delete(Modpack modpack);
         void ShowFile(Modpack modpack);
 
+        /// <summary>True if the player uses settings from this modpack and their own ones are kept.</summary>
+        bool HasOwnSettings(Modpack modpack);
+
+        Task UseSettings(Modpack modpack);
+        Task UndoSettings(Modpack modpack);
+
         /// <returns>False if the player wants to keep editing.</returns>
         Task<bool> Save(Modpack modpack, Modpack original);
 
@@ -47,6 +53,7 @@ namespace ModpacksMod
 
         Modpack original;
         Sharing sharing;
+        bool sharesSettings;
 
         public ModpacksView(VisualElement root, IModpacksActions actions)
         {
@@ -65,6 +72,7 @@ namespace ModpacksMod
             OnClick("delete", () => actions.Delete(Selected));
             OnClick("duplicate", () => actions.Duplicate(Selected));
             OnClick("show-file", () => actions.ShowFile(Selected));
+            OnClick("settings", () => actions.HasOwnSettings(Selected) ? actions.UndoSettings(Selected) : actions.UseSettings(Selected));
             OnClick("load", () => actions.IsLoaded(Selected) ? actions.Unload(Selected) : actions.Load(Selected));
 
             OnClick("open-folder", actions.OpenPublicFolder);
@@ -77,6 +85,7 @@ namespace ModpacksMod
 
             root.Get<VisualElement>("download").OnClick(() => SetSharing(Sharing.Download));
             root.Get<VisualElement>("included").OnClick(() => SetSharing(Sharing.Included));
+            root.Get<VisualElement>("include-settings").OnClick(() => SetSharesSettings(!sharesSettings));
             OnClick("cancel", () => ShowEditor(false));
             OnClick("save", Save);
             root.Get<TextField>("name").RegisterValueChangedCallback(e => UpdateSaveButton());
@@ -156,7 +165,17 @@ namespace ModpacksMod
             load.text = isLoaded ? "Unload" : "Load";
             load.EnableInClassList("button--load", !isLoaded);
             load.EnableInClassList("button--unload", isLoaded);
+            UpdateSettingsButton(selected, isLoaded);
             details.text = selected == null ? "" : Describe(selected);
+        }
+
+        void UpdateSettingsButton(Modpack modpack, bool isLoaded)
+        {
+            var hasOwn = modpack != null && actions.HasOwnSettings(modpack);
+            var button = root.Get<Label>("settings");
+            button.Show(hasOwn || modpack != null && modpack.SharesSettings);
+            button.text = hasOwn ? "Undo settings" : "Use settings";
+            button.SetEnabled(actions.CanLoad && (hasOwn || isLoaded));
         }
 
         string Describe(Modpack modpack)
@@ -230,6 +249,7 @@ namespace ModpacksMod
             root.Get<TextField>("author").value = modpack?.Author ?? actions.PlayerName;
             root.Get<TextField>("description").value = modpack?.Description ?? "";
             SetSharing(modpack?.Sharing ?? Sharing.Download);
+            SetSharesSettings(modpack != null && modpack.SharesSettings);
             picker.Set(actions.ChoicesFor(modpack), false);
             UpdateSaveButton();
             ShowEditor(true);
@@ -250,6 +270,12 @@ namespace ModpacksMod
                 : "Bigger file. Works offline and with mods that aren't on RaftModding.";
         }
 
+        void SetSharesSettings(bool value)
+        {
+            sharesSettings = value;
+            root.Get<VisualElement>("include-settings").EnableInClassList("checked", value);
+        }
+
         async Task Save()
         {
             var modpack = new Modpack
@@ -260,6 +286,7 @@ namespace ModpacksMod
                 Author = root.Get<TextField>("author").value.Trim(),
                 Description = root.Get<TextField>("description").value.Trim(),
                 Sharing = sharing,
+                SharesSettings = sharesSettings,
                 Mods = picker.Selected.Select(m => m.Clone()).ToList()
             };
             if (modpack.Version.Length == 0)

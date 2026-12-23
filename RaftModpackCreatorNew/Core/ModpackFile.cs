@@ -20,6 +20,9 @@ namespace ModpacksMod
         const string LegacyCodeName = "Modpacks.cs";
         const int Format = 2;
 
+        /// <summary>Without this, texts in the settings of mods that look like a date are changed when they are read.</summary>
+        public static readonly JsonSerializerSettings JsonSettings = new JsonSerializerSettings { DateParseHandling = DateParseHandling.None };
+
         class Contents
         {
             [JsonProperty("format")] public int Format = ModpackFile.Format;
@@ -77,7 +80,7 @@ namespace ModpacksMod
                 Contents contents;
                 try
                 {
-                    contents = JsonConvert.DeserializeObject<Contents>(Decode(contentsData)) ?? new Contents();
+                    contents = JsonConvert.DeserializeObject<Contents>(Decode(contentsData), JsonSettings) ?? new Contents();
                 }
                 catch (JsonException e)
                 {
@@ -114,6 +117,7 @@ namespace ModpacksMod
             modpack.Mods = modpack.Mods
                 .Where(m => m != null && Slugs.IsValid(m.Slug) && !Slugs.Same(m.Slug, Slugs.ThisMod))
                 .GroupBy(m => m.Slug).Select(g => g.First()).ToList();
+            modpack.SharesSettings = modpack.Mods.Any(m => m.Settings != null);
             if (!Slugs.IsValid(modpack.Slug))
                 modpack.Slug = "modpack-" + Slugs.FromName(modpack.Name + " " + modpack.Author);
             return modpack;

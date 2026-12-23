@@ -45,12 +45,16 @@ namespace ModpacksMod
             UpdateText(__instance);
         }
 
-        [HarmonyPatch("Button_LoadGame"), HarmonyPrefix]
-        static bool Load(LoadGameBox __instance)
+        /// <returns>False if the mods of the world have to be prepared first. The world starts by itself after that.</returns>
+        public static bool OnLoad(LoadGameBox box)
         {
-            var world = WorldOf(__instance);
+            var world = WorldOf(box);
             return world == null || SaveAndLoad.WorldToLoad == null
-                || Modpacks.World.OnStart(world, Modpacks.World.ProfileOf(world), __instance.Button_LoadGame);
+                || Modpacks.World.OnStart(world, Modpacks.World.ProfileOf(world), () =>
+                {
+                    if (OnLoad(box))
+                        box.Button_LoadGame();
+                });
         }
 
         [HarmonyPatch("DeleteSave"), HarmonyPrefix]
@@ -86,11 +90,49 @@ namespace ModpacksMod
             WorldButtons.SetText(__instance, Modpacks.World.Describe(Modpacks.World.NewWorld));
         }
 
-        [HarmonyPatch("Button_CreateNewGame"), HarmonyPrefix]
-        static bool Create(NewGameBox __instance, InputField ___inputfield_GameName)
+        /// <returns>False if the mods of the world have to be prepared first. The world starts by itself after that.</returns>
+        public static bool OnCreate(NewGameBox box)
         {
-            var world = SaveAndLoad.SanitizeFileName(___inputfield_GameName.text.TrimEnd());
-            return string.IsNullOrEmpty(world) || Modpacks.World.OnStart(world, Modpacks.World.NewWorld, __instance.Button_CreateNewGame);
+            var name = Traverse.Create(box).Field("inputfield_GameName").GetValue<InputField>().text;
+            var world = SaveAndLoad.SanitizeFileName(name.TrimEnd());
+            return string.IsNullOrEmpty(world) || Modpacks.World.OnStart(world, Modpacks.World.NewWorld, () =>
+            {
+                if (OnCreate(box))
+                    box.Button_CreateNewGame();
+            });
+        }
+    }
+
+    // Button_LoadGame and Button_CreateNewGame aren't patched themselves. Other mods, like Extra Settings API, think
+    // that the world starts as soon as these are called, even if a patch stops them.
+
+    [HarmonyPatch(typeof(Button), "Press")]
+    static class StartButtonPatch
+    {
+        static bool Prefix(Button __instance)
+        {
+            if (!__instance.IsActive() || !__instance.IsInteractable())
+                return true;
+            var click = __instance.onClick;
+            for (var i = 0; i < click.GetPersistentEventCount(); i++)
+            {
+                var method = click.GetPersistentMethodName(i);
+                if (method == "Button_LoadGame" && click.GetPersistentTarget(i) is LoadGameBox loadBox)
+                    return LoadGameBoxPatches.OnLoad(loadBox);
+                if (method == "Button_CreateNewGame" && click.GetPersistentTarget(i) is NewGameBox newBox)
+                    return NewGameBoxPatches.OnCreate(newBox);
+            }
+
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(LoadGame_Selection), "OnClick")]
+    static class LoadByDoubleClickPatch
+    {
+        static bool Prefix(LoadGameBox ___loadGameBox)
+        {
+            return ___loadGameBox == null || LoadGameBoxPatches.OnLoad(___loadGameBox);
         }
     }
 

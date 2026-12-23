@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 namespace ModpacksMod
@@ -64,6 +65,15 @@ namespace ModpacksMod
             return result;
         }
 
+        // Unity also sends Escape and Enter to the last button the player clicked, which can be behind our window.
+        static void DeselectGameButton()
+        {
+            var events = EventSystem.current;
+            var selected = events == null ? null : events.currentSelectedGameObject;
+            if (selected != null && selected.GetComponent<PanelEventHandler>() == null)
+                events.SetSelectedGameObject(null);
+        }
+
         /// <summary>Moves the page over an area of the screen, given in pixels from the bottom left. Null hides it.</summary>
         public void PlacePage(Rect? area)
         {
@@ -96,6 +106,8 @@ namespace ModpacksMod
         // Late, so Raft's windows still see that ours is open and ignore the key.
         void LateUpdate()
         {
+            if (IsWindowOpen)
+                DeselectGameButton();
             if (!Input.GetKeyDown(KeyCode.Escape) || !IsWindowOpen)
                 return;
             escapeFrame = Time.frameCount;

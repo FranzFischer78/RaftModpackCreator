@@ -32,6 +32,18 @@ For each modpack, choose how your friends get the mods:
 - **Download:** the file only holds the list of mods and their versions. Missing mods are downloaded from RaftModding.
 - **Included:** the mods are inside the file, so it also works offline and with mods that aren't on RaftModding.
 
+### Mod settings
+
+A modpack can also bring the settings of its mods, if they use [Extra Settings API](https://www.raftmodding.com/mods/extra-settings-api).
+
+1. Load the mods and set them up in the main menu.
+2. Tick **Include the current settings of the mods** in the modpack and save it. It's off by default.
+
+- Texts you typed into settings are shown before they are saved, so nothing private gets shared by accident. You can leave them out.
+- Friends see which settings would change and decide whether to use them. They are only asked again if the modpack's settings change.
+- **Undo settings** brings their own settings back.
+- Keybinds, passwords and settings that only exist inside a world aren't shared.
+
 ### Public modpacks
 
 - Browse and install public modpacks from the [official Google Drive folder](https://drive.google.com/drive/folders/19aloPijaclMGJ4FFohayoYWA2U9TW6Ah)
@@ -61,6 +73,7 @@ For each modpack, choose how your friends get the mods:
 - Modpacks and world profiles are changed from the main menu, not during a game.
 - Switching permanent mods needs a restart of Raft.
 - Only mods published on RaftModding can be downloaded automatically.
+- Settings can only be shared for mods that use Extra Settings API and list their settings in their `modinfo.json`.
 - Friends need version 2 of this mod to use a modpack made with it.
 
 ## Building from source
@@ -78,7 +91,7 @@ You need Windows, Visual Studio with the .NET Framework 4.8 developer tools, Raf
 | Folder | What's in it |
 | --- | --- |
 | `Core` | The modpack file format and saved settings |
-| `Mods` | Installing, loading and unloading mods |
+| `Mods` | Installing, loading and unloading mods, and their settings |
 | `Online` | RaftModding and the public modpacks |
 | `World` | World profiles, joining servers and the changes to Raft's menus |
 | `UI` | The code behind the interface |

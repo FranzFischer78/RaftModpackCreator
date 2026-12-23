@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace ModpacksMod
 {
@@ -29,6 +30,9 @@ namespace ModpacksMod
 
         [JsonProperty("sha256", NullValueHandling = NullValueHandling.Ignore)] public string Sha256;
 
+        /// <summary>Values for the settings the mod has through Extra Settings API, by setting name. Null if none are shared.</summary>
+        [JsonProperty("settings", NullValueHandling = NullValueHandling.Ignore)] public JObject Settings;
+
         [JsonIgnore] public string DisplayName => string.IsNullOrEmpty(Name) ? Slug : Name;
 
         public ModEntry Clone()
@@ -46,6 +50,9 @@ namespace ModpacksMod
         public string Version = "1.0";
         public Sharing Sharing = Sharing.Download;
         public List<ModEntry> Mods = new List<ModEntry>();
+
+        /// <summary>The settings of the mods are in the modpack too.</summary>
+        public bool SharesSettings;
 
         /// <summary>The .rmod file this modpack was read from, or null if it was never saved.</summary>
         public string FilePath;

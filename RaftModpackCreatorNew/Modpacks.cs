@@ -18,6 +18,9 @@ public class Modpacks : Mod, IModpacksActions
     const string HarmonyId = "com.franzfischer78.modpacks";
     const string BundleName = "modpacks_ui.assets";
 
+    /// <summary>Extra Settings API looks for this field to find the functions it fills in.</summary>
+    static Type ExtraSettingsAPI_Settings = typeof(ExtraSettings);
+
     static Modpacks instance;
 
     SavedState state;
@@ -180,8 +183,26 @@ public class Modpacks : Mod, IModpacksActions
 
     async Task IModpacksActions.Delete(Modpack modpack)
     {
-        if (await Dialogs.Ask("Delete " + modpack.Name + "?", "The modpack file is deleted. The mods in it stay installed.", null, "Delete", "Cancel") == 0)
+        var message = "The modpack file is deleted. The mods in it stay installed.";
+        if (manager.Settings.HasOwn(modpack))
+            message += " Your mods still use the settings of this modpack. To get your own back, press \"Undo settings\" first.";
+        if (await Dialogs.Ask("Delete " + modpack.Name + "?", message, null, "Delete", "Cancel") == 0)
             await manager.Delete(modpack);
+    }
+
+    bool IModpacksActions.HasOwnSettings(Modpack modpack)
+    {
+        return manager.Settings.HasOwn(modpack);
+    }
+
+    Task IModpacksActions.UseSettings(Modpack modpack)
+    {
+        return manager.UseSettings(modpack);
+    }
+
+    Task IModpacksActions.UndoSettings(Modpack modpack)
+    {
+        return manager.UndoSettings(modpack);
     }
 
     void IModpacksActions.ShowFile(Modpack modpack)
@@ -191,6 +212,8 @@ public class Modpacks : Mod, IModpacksActions
 
     async Task<bool> IModpacksActions.Save(Modpack modpack, Modpack original)
     {
+        if (!await manager.Settings.Collect(modpack, original))
+            return false;
         var problems = await FindSharingProblems(modpack);
         if (problems.Count > 0 && await Dialogs.Ask("Not for everyone", modpack.Sharing == Sharing.Download
                 ? "Your friends can't download these mods from RaftModding. Choose \"Include mods in the file\" to share them:"

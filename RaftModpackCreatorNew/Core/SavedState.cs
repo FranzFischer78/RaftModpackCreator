@@ -40,6 +40,12 @@ namespace ModpacksMod
         /// <summary>Permanent mods that were installed or turned on by a modpack or world.</summary>
         [JsonProperty("permanentMods")] public List<string> PermanentMods = new List<string>();
 
+        /// <summary>The settings in a modpack that the player has already been asked about: "modpack/mod" and a checksum.</summary>
+        [JsonProperty("answeredSettings")] public Dictionary<string, string> AnsweredSettings = new Dictionary<string, string>();
+
+        /// <summary>The player's own settings from before a modpack changed them, for each modpack.</summary>
+        [JsonProperty("ownSettings")] public Dictionary<string, List<ModEntry>> OwnSettings = new Dictionary<string, List<ModEntry>>();
+
         [JsonProperty("pendingMoves")] public List<PendingMove> PendingMoves = new List<PendingMove>();
 
         string path;
@@ -51,7 +57,7 @@ namespace ModpacksMod
             {
                 try
                 {
-                    state = JsonConvert.DeserializeObject<SavedState>(File.ReadAllText(path));
+                    state = JsonConvert.DeserializeObject<SavedState>(File.ReadAllText(path), ModpackFile.JsonSettings);
                 }
                 catch (Exception e) when (e is JsonException || e is IOException)
                 {

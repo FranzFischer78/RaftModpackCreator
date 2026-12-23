@@ -25,6 +25,8 @@ namespace ModpacksMod
 
         public readonly ModInstaller Installer;
 
+        public readonly SharedSettings Settings;
+
         public event Action Changed;
 
         public bool IsBusy { get; private set; }
@@ -34,6 +36,7 @@ namespace ModpacksMod
             this.state = state;
             this.template = template;
             Installer = new ModInstaller(state, dataFolder);
+            Settings = new SharedSettings(state);
         }
 
         public bool IsLoaded(string slug)
@@ -99,6 +102,7 @@ namespace ModpacksMod
                     var old = original?.Mods.Find(m => Slugs.Same(m.Slug, mod.Slug));
                     return old == null ? null : ModpackFile.ReadIncludedMod(original, old);
                 }));
+                Settings.OnSaved(modpack);
                 await ModLibrary.Refresh();
                 return true;
             });
@@ -134,6 +138,7 @@ namespace ModpacksMod
             await Run("Deleting " + modpack.Name, async progress =>
             {
                 File.Delete(modpack.FilePath);
+                Settings.Forget(modpack);
                 await ModLibrary.Refresh();
                 return true;
             });
@@ -237,9 +242,11 @@ namespace ModpacksMod
                 if (!modpack.IsLegacy)
                     await ModLibrary.LoadModpackFile(modpack.FilePath);
 
+                await Settings.WhenReady(modpack);
                 progress.Close();
-                if (start.NeedsRestart.Count > 0)
-                    await AskForRestart("These mods can only be started together with Raft:", start.NeedsRestart, loaded.Keys);
+                // After a restart the modpack is loaded again and the settings of all its mods can be changed at once.
+                if (start.NeedsRestart.Count == 0 || !await AskForRestart("These mods can only be started together with Raft:", start.NeedsRestart, loaded.Keys))
+                    await Settings.Offer(modpack);
                 return true;
             });
         }
@@ -286,6 +293,26 @@ namespace ModpacksMod
                     await Dialogs.Ask("Still loaded", "These mods can't be unloaded right now:", stuck, "OK");
                 if (needsRestart.Count > 0)
                     await AskForRestart("These mods keep running until Raft is restarted:", needsRestart, loaded.Keys);
+                return true;
+            });
+        }
+
+        public Task UseSettings(Modpack modpack)
+        {
+            return ChangeSettings(() => Settings.Use(modpack));
+        }
+
+        public Task UndoSettings(Modpack modpack)
+        {
+            return ChangeSettings(() => Settings.Undo(modpack));
+        }
+
+        Task ChangeSettings(Func<Task> change)
+        {
+            return Run("Changing settings", async progress =>
+            {
+                progress.Close();
+                await change();
                 return true;
             });
         }
@@ -386,6 +413,8 @@ namespace ModpacksMod
                         await ModLibrary.LoadModpackFile(source.FilePath);
                 }
 
+                if (source != null)
+                    await Settings.WhenReady(source);
                 progress.Close();
                 if (needsRestart.Count > 0)
                 {
@@ -393,6 +422,8 @@ namespace ModpacksMod
                     return false;
                 }
 
+                if (source != null)
+                    await Settings.Offer(source);
                 return stuck.Count == 0
                     || await Dialogs.Ask("Still loaded", "These mods don't belong to this world but can't be unloaded right now:", stuck, "Play anyway", "Cancel") == 0;
             });
@@ -484,10 +515,11 @@ namespace ModpacksMod
         }
 
         /// <param name="loadAfterwards">Modpacks to load after the restart. Worlds don't need this, they load their own mods.</param>
-        async Task AskForRestart(string message, List<string> mods, IEnumerable<string> loadAfterwards = null)
+        /// <returns>True if Raft is closing now.</returns>
+        async Task<bool> AskForRestart(string message, List<string> mods, IEnumerable<string> loadAfterwards = null)
         {
             if (await Dialogs.Ask("Restart Raft", message, mods, "Restart now", "Later") != 0)
-                return;
+                return false;
 
             try
             {
@@ -497,12 +529,13 @@ namespace ModpacksMod
             {
                 Debug.LogException(e);
                 await Dialogs.Ask("Can't restart Raft", "Please close Raft and start it again yourself.", null, "OK");
-                return;
+                return false;
             }
 
             state.LoadAfterRestart = (loadAfterwards ?? new string[0]).ToList();
             state.RunMoves(text => Debug.LogWarning("[Modpacks] " + text));
             Application.Quit();
+            return true;
         }
 
         /// <summary>Runs one task at a time and shows its progress and errors.</summary>
