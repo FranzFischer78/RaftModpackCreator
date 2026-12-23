@@ -95,6 +95,10 @@ The interface uses Unity's UI Toolkit, styled with USS. It lives in its own Unit
 
 Raft's font and textures aren't part of this repository. The mod takes them from the running game.
 
+### Banners and icons
+
+The banners and icons of the mod and of new modpacks are web pages in `Banner`. After changing one, run `Banner/render.ps1` to create the images again. This needs Microsoft Edge.
+
 ## License
 
 Copyright © 2022-2027 FranzFischer78. All rights reserved. See [LICENSE](LICENSE).
