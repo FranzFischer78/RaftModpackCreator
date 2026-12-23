@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <LangVersion>7.3</LangVersion>
+    <ProjectGuid>{41D2BDD7-E52C-4470-AC81-5F4B496CC559}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{41D2BDD7-E52C-4470-AC81-5F4B496CC559}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RaftModpackCreatorNew</RootNamespace>
+    <AssemblyName>RaftModpackCreatorNew</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ModpackCreatePage.cs" />
+    <Compile Include="RaftModpackCreator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <None Include="modinfo.json" />
+    <None Include="packages.config" />
+    <None Include="Assemblies\System.Buffers.dll" />
+    <None Include="Assemblies\System.IO.Compression.FileSystem.dll" />
+    <None Include="Assemblies\System.IO.Compression.ZipFile.dll" />
+    <None Include="Assemblies\System.IO.Compression.dll" />
+    <None Include="Assemblies\System.Memory.dll" />
+    <None Include="Assets\modeditoritem.assets" />
+    <None Include="Assets\modlistitem.assets" />
+    <None Include="Assets\modpack.assets" />
+    <None Include="Assets\modpackcreatoreditmodpack.assets" />
+    <None Include="Assets\modpackcreatormessagebox.assets" />
+    <None Include="Assets\modpackcreatorsetupmodpackpanel.assets" />
+    <None Include="Assets\modpacks_hookedui.assets" />
+    <None Include="ModPackCreatorData\Modpacks.csfile" />
+    <None Include="ModPackCreatorData\banner.jpg" />
+    <None Include="ModPackCreatorData\data.txt" />
+    <None Include="ModPackCreatorData\icon.png" />
+    <None Include="ModPackCreatorData\modinfo.jsonfile" />
+    <None Include="ModPackCreatorData\modpackloader.assets" />
+    <None Include="ModPackCreatorData\packages.config" />
+    <None Include="ModPackCreatorData\rmoddata.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp.dll">
+<HintPath>$(AppData)\RaftModLoader\cache\publicizedAssemblies\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference><Reference Include="com.rlabrecque.steamworks.net.dll">
+<HintPath>$(AppData)\RaftModLoader\cache\publicizedAssemblies\com.rlabrecque.steamworks.net.dll</HintPath><Private>False</Private></Reference><Reference Include="FMODUnity.dll">
+<HintPath>$(AppData)\RaftModLoader\cache\publicizedAssemblies\FMODUnity.dll</HintPath><Private>False</Private></Reference><Reference Include="PlayFab.dll">
+<HintPath>$(AppData)\RaftModLoader\cache\publicizedAssemblies\PlayFab.dll</HintPath><Private>False</Private></Reference><Reference Include="Autodesk.Fbx.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Autodesk.Fbx.dll</HintPath><Private>False</Private></Reference><Reference Include="FbxBuildTestAssets.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\FbxBuildTestAssets.dll</HintPath><Private>False</Private></Reference><Reference Include="FMODUnityResonance.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\FMODUnityResonance.dll</HintPath><Private>False</Private></Reference><Reference Include="JBooth.MicroSplat.Core.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\JBooth.MicroSplat.Core.dll</HintPath><Private>False</Private></Reference><Reference Include="Mono.Security.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Mono.Security.dll</HintPath><Private>False</Private></Reference><Reference Include="mscorlib.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\mscorlib.dll</HintPath><Private>False</Private></Reference><Reference Include="NavMeshComponents.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\NavMeshComponents.dll</HintPath><Private>False</Private></Reference><Reference Include="netstandard.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\netstandard.dll</HintPath><Private>False</Private></Reference><Reference Include="PathCreator.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\PathCreator.dll</HintPath><Private>False</Private></Reference><Reference Include="Purchasing.Common.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Purchasing.Common.dll</HintPath><Private>False</Private></Reference><Reference Include="System.ComponentModel.Composition.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.ComponentModel.Composition.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Configuration.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Configuration.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Data.DataSetExtensions.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Data.DataSetExtensions.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Data.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Data.dll</HintPath><Private>False</Private></Reference><Reference Include="System.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Drawing.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Drawing.dll</HintPath><Private>False</Private></Reference><Reference Include="System.EnterpriseServices.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.EnterpriseServices.dll</HintPath><Private>False</Private></Reference><Reference Include="System.IO.Compression.FileSystem.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.IO.Compression.FileSystem.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Numerics.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Numerics.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Runtime.Serialization.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Runtime.Serialization.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Security.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Security.dll</HintPath><Private>False</Private></Reference><Reference Include="System.ServiceModel.Internals.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.ServiceModel.Internals.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Transactions.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Transactions.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Xml.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Xml.dll</HintPath><Private>False</Private></Reference><Reference Include="System.Xml.Linq.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.Xml.Linq.dll</HintPath><Private>False</Private></Reference><Reference Include="Tayx.Graphy.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Tayx.Graphy.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Analytics.DataPrivacy.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Analytics.DataPrivacy.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Analytics.StandardEvents.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Analytics.StandardEvents.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Analytics.Tracker.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Analytics.Tracker.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Burst.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Burst.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Burst.Unsafe.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Burst.Unsafe.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Collections.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Collections.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Collections.LowLevel.ILSupport.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Collections.LowLevel.ILSupport.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Formats.Fbx.Runtime.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Formats.Fbx.Runtime.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.InputSystem.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.InputSystem.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.InputSystem.ForUI.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.InputSystem.ForUI.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Mathematics.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Mathematics.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Netcode.Components.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Netcode.Components.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Netcode.Runtime.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Netcode.Runtime.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Networking.Transport.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Networking.Transport.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Recorder.Base.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Recorder.Base.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Recorder.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Recorder.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.RemoteConfig.Editor.Core.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.RemoteConfig.Editor.Core.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Authentication.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Authentication.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Analytics.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Analytics.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Configuration.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Configuration.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Device.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Device.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Environments.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Environments.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Environments.Internal.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Environments.Internal.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Internal.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Internal.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Networking.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Networking.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Registration.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Registration.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Scheduler.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Scheduler.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Telemetry.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Telemetry.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.Core.Threading.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.Core.Threading.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Services.RemoteConfig.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Services.RemoteConfig.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.TextMeshPro.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.TextMeshPro.dll</HintPath><Private>False</Private></Reference><Reference Include="Unity.Timeline.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Unity.Timeline.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.AccessibilityModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.AccessibilityModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.AIModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.AIModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.AndroidJNIModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.AndroidJNIModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.AnimationModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.AnimationModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ARModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ARModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.AssetBundleModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.AssetBundleModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.AudioModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.AudioModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ClothModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ClothModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ClusterInputModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ClusterInputModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ClusterRendererModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ClusterRendererModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.CoreModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.CrashReportingModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.CrashReportingModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.DirectorModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.DirectorModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.DSPGraphModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.DSPGraphModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.GameCenterModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.GameCenterModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.GIModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.GIModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.GridModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.GridModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.HotReloadModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.HotReloadModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ImageConversionModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ImageConversionModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.IMGUIModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.IMGUIModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.InputLegacyModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.InputLegacyModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.InputModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.InputModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.JSONSerializeModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.JSONSerializeModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.LocalizationModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.LocalizationModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.NVIDIAModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.NVIDIAModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ParticleSystemModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ParticleSystemModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.PerformanceReportingModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.PerformanceReportingModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Physics2DModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Physics2DModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.PhysicsModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.PhysicsModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ProfilerModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ProfilerModule.dll</HintPath><Private>False</Private></Reference><Reference Include="MeshExtension.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\MeshExtension.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.AppleCore.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.AppleCore.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.AppleMacosStub.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.AppleMacosStub.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.AppleStub.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.AppleStub.dll</HintPath><Private>False</Private></Reference><Reference Include="Sirenix.OdinInspector.Attributes.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\Sirenix.OdinInspector.Attributes.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.Codeless.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.Codeless.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.SecurityCore.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.SecurityCore.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.SecurityStub.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.SecurityStub.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.Stores.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.Stores.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.WinRTCore.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.WinRTCore.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.Purchasing.WinRTStub.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.Purchasing.WinRTStub.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.ScreenCaptureModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.ScreenCaptureModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.SharedInternalsModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.SharedInternalsModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.SpatialTracking.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.SpatialTracking.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.SpriteMaskModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.SpriteMaskModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.SpriteShapeModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.SpriteShapeModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.StreamingModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.StreamingModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.SubstanceModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.SubstanceModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.SubsystemsModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.SubsystemsModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TerrainModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TerrainModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TerrainPhysicsModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TerrainPhysicsModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TextCoreFontEngineModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TextCoreFontEngineModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TextCoreTextEngineModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TextCoreTextEngineModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TextRenderingModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TextRenderingModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TilemapModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TilemapModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.TLSModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.TLSModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UI.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UI.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UIElementsModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UIElementsModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UIElementsNativeModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UIElementsNativeModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UIModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UIModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UmbraModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UmbraModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UNETModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UNETModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityAnalyticsCommonModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityAnalyticsCommonModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityAnalyticsModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityAnalyticsModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityConnectModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityConnectModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityCurlModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityCurlModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityTestProtocolModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityTestProtocolModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityWebRequestAssetBundleModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityWebRequestAudioModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityWebRequestModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityWebRequestModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityWebRequestTextureModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityWebRequestTextureModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.UnityWebRequestWWWModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.UnityWebRequestWWWModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.VehiclesModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.VehiclesModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.VFXModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.VFXModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.VideoModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.VideoModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.VirtualTexturingModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.VirtualTexturingModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.VRModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.VRModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.WindModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.WindModule.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.XR.LegacyInputHelpers.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.XR.LegacyInputHelpers.dll</HintPath><Private>False</Private></Reference><Reference Include="UnityEngine.XRModule.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\UnityEngine.XRModule.dll</HintPath><Private>False</Private></Reference><Reference Include="0Harmony.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\0Harmony.dll</HintPath><Private>False</Private></Reference><Reference Include="coremod.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\coremod.dll</HintPath><Private>False</Private></Reference><Reference Include="HMLCoreLibrary.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\HMLCoreLibrary.dll</HintPath><Private>False</Private></Reference><Reference Include="RTCP.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\RTCP.dll</HintPath><Private>False</Private></Reference><Reference Include="RTCPNetImprovements.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\RTCPNetImprovements.dll</HintPath><Private>False</Private></Reference><Reference Include="SemanticVersion.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\SemanticVersion.dll</HintPath><Private>False</Private></Reference><Reference Include="SharpZipLib.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\SharpZipLib.dll</HintPath><Private>False</Private></Reference><Reference Include="System.ValueTuple.dll">
+<HintPath>$(AppData)\RaftModLoader\binaries\System.ValueTuple.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>call cd $(SolutionDir)
+call build.bat >NUL
+echo 🔰 =============== 🔰 MOD BUILD SCRIPT 🔰 =============== 🔰
+echo ✔️ Mod successfully built as $(SolutionDir)$(ProjectName).rmod ✔️
+echo ===========================================================
+    </PostBuildEvent>
+  </PropertyGroup>
+</Project>

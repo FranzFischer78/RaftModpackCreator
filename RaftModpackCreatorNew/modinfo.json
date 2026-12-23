@@ -1,9 +1,10 @@
 {
   "name": "Modpacks",
+  "slug": "modpacks",
   "author": "FranzFischer78",
   "description": "Allows you to create Modpacks to share with your friends. Also makes it easy to have mod profiles.",
   "version": "1.3",
-  "license": "GNU AGPLv3",
+  "license": "All Rights Reserved",
   "icon": "icon.png",
   "banner": "banner.jpg",
   "gameVersion": "1.0",

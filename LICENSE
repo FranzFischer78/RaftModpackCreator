@@ -1,0 +1,16 @@
+Copyright (c) 2022-2023 FranzFischer78. All rights reserved.
+
+No permission is granted to copy, modify, distribute, sublicense or sell this
+software or its source code, in whole or in part, without prior written
+permission from the copyright holder.
+
+Third-party components included in this repository, such as the System.*.dll
+files and build.bat, belong to their respective owners and remain under their
+own terms.
+
+Copies of earlier versions that were released under the GNU AGPLv3 remain
+available under that license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
