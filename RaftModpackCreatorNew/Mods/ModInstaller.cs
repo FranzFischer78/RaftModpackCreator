@@ -103,7 +103,8 @@ namespace ModpacksMod
                 if (installed != null)
                 {
                     // It was going to be turned off when Raft closes.
-                    state.CancelMoves(TurnedOffPath(installed.modinfo.modFile.Name));
+                    if (state.CancelMoves(TurnedOffPath(installed.modinfo.modFile.Name)))
+                        Remember(mod.Slug);
                     continue;
                 }
 

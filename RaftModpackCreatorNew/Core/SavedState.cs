@@ -87,9 +87,10 @@ namespace ModpacksMod
         }
 
         /// <summary>Forgets planned moves that touch one of these files.</summary>
-        public void CancelMoves(params string[] files)
+        /// <returns>True if there were any.</returns>
+        public bool CancelMoves(params string[] files)
         {
-            PendingMoves.RemoveAll(m => files.Any(f => Slugs.Same(f, m.From) || Slugs.Same(f, m.To)));
+            return PendingMoves.RemoveAll(m => files.Any(f => Slugs.Same(f, m.From) || Slugs.Same(f, m.To))) > 0;
         }
 
         /// <summary>Moves the waiting files. Called when Raft closes.</summary>
