@@ -95,7 +95,7 @@ Raft's font and textures aren't part of this repository. The mod takes them from
 
 ## License
 
-Copyright © 2022-2023 FranzFischer78. All rights reserved. See [LICENSE](LICENSE).
+Copyright © 2022-2027 FranzFischer78. All rights reserved. See [LICENSE](LICENSE).
 
 ## Credits
 
