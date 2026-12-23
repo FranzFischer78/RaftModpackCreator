@@ -1,0 +1,16 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+
+# Needed by Unity, but ignored by the Visual Studio rules in the parent folder
+!*.meta
+!*.tss
+!/Packages/
+!/Packages/*

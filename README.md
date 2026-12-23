@@ -1,57 +1,97 @@
-# Raft Modpack Creator
+# Modpacks
 
-A [Raft](https://store.steampowered.com/app/648800/Raft/) mod for creating and editing modpacks from inside the game. A modpack is a single `.rmod` file that loads a whole list of mods at once, so you can share a setup with friends or switch between setups of your own.
+A [Raft](https://store.steampowered.com/app/648800/Raft/) mod for bundling your mods into modpacks, sharing them with friends and choosing which mods each world uses.
 
-On RaftModding, the mod is listed as **[Modpacks](https://www.raftmodding.com/mods/modpacks)**. Current version: 1.3.
+> **Status: version 2 is a full rewrite and still in testing.** The last release is 1.3, available on [RaftModding](https://www.raftmodding.com/mods/modpacks).
 
 ## Features
 
-- Adds a **Manage Modpacks** page to the Raft Mod Loader menu
-- Builds modpacks from the mods you have installed
-- Opens existing modpacks for editing
-- Saves each modpack as a normal `.rmod` file in your `mods` folder
+### Modpacks
 
-## Installation
+- Create, edit, rename, copy and delete modpacks on the **Modpacks** page of the Raft Mod Loader menu
+- Add and remove any installed mod
+- Save each modpack as a single `.rmod` file that shows up in the mod list right away
+- Open modpacks made with version 1.3. Edit and save one to convert it.
 
-1. Install [Raft Mod Loader](https://www.raftmodding.com/loader).
-2. Download the mod from its [RaftModding page](https://www.raftmodding.com/mods/modpacks).
-3. Put the `.rmod` file in the `mods` folder inside your Raft game folder.
-4. Start Raft through the mod loader and load **Modpacks**.
+**Loading a modpack**
 
-## Usage
+1. Finds the mods in the modpack that aren't installed.
+2. Lists them and installs them once you agree.
+3. Loads every mod in the modpack.
 
-### Create a modpack
+**Unloading a modpack** unloads the mods it loaded. Mods that were already running, or that another loaded modpack needs, stay loaded.
 
-1. In the mod loader menu, open **Manage Modpacks**.
-2. Create a new modpack and give it a name.
-3. Click the installed mods you want to add.
-4. Save. The file appears in your `mods` folder, with spaces in the name replaced by dashes (`My Pack` becomes `My-Pack.rmod`).
+**Permanent mods** can't be switched while Raft is running. If a modpack brings new ones, a box asks you to restart, and its button restarts Raft together with the mod loader. Such a modpack then loads by itself every time Raft starts, until you unload it.
 
-### Edit a modpack
+### Sharing
 
-Choose it from the dropdown on the same page, make your changes and save.
+For each modpack, choose how your friends get the mods:
 
-### Share a modpack
+- **Download:** the file only holds the list of mods and their versions. Missing mods are downloaded from RaftModding.
+- **Included:** the mods are inside the file, so it also works offline and with mods that aren't on RaftModding.
 
-Send your friends the modpack's `.rmod` file. It holds the list of mods, **not the mods themselves**, so everyone also needs those mods installed. Loading the modpack then loads every mod on the list.
+### Public modpacks
 
-## Known limitations
+- Browse and install public modpacks from the [official Google Drive folder](https://drive.google.com/drive/folders/19aloPijaclMGJ4FFohayoYWA2U9TW6Ah)
+- The collection is curated: only FranzFischer78 adds modpacks to it
 
-- Removing a mod from a modpack may only remove it from the on-screen list, so it can still be there after saving. If that happens, create a new modpack without it.
-- Mod profiles (a separate set of mods for each world) are disabled because some mods don't unload cleanly.
-- **Browse Modpacks** is a placeholder and doesn't do anything yet.
+### World profiles
+
+- Choose the mods for each world with a **Select mods** button on Raft's own New Game and Load Game screens
+- Use a modpack or pick individual mods
+- The right mods are loaded and unloaded when you create or load the world. Permanent mods stay on unless you untick them.
+- A warning before you load a world without mods it used last time
+- The same restart box when a profile change involves permanent mods
+
+### Joining servers
+
+- See which mods you're missing when a server requires them
+- Download the exact versions from RaftModding after you confirm, then join again with one click
+
+### Interface
+
+- Everything is in the Raft Mod Loader menu and Raft's own menus, with no extra hotkeys
+- The same look as those menus: same colors, font, buttons and textures
+- Progress and readable error messages for installing and loading
+
+## Limits
+
+- Modpacks and world profiles are changed from the main menu, not during a game.
+- Switching permanent mods needs a restart of Raft.
+- Only mods published on RaftModding can be downloaded automatically.
+- Friends need version 2 of this mod to use a modpack made with it.
 
 ## Building from source
 
-You need Windows, Visual Studio with the .NET Framework 4.8 developer tools, Raft and Raft Mod Loader.
+You need Windows, Visual Studio with the .NET Framework 4.8 developer tools, Raft and [Raft Mod Loader](https://www.raftmodding.com/loader).
 
-1. Open `RaftModpackCreatorNew.sln`.
-2. If references are missing, point them to your own folders:
+1. Clone the repository into a folder named `RaftModpackCreatorNew`. The build script relies on that name.
+2. Open `RaftModpackCreatorNew.sln`.
+3. If references are missing, point them to your own folders:
    - Raft: `Raft_Data\Managed` in the game folder
-   - Raft Mod Loader: `%AppData%\RaftModLoader\binaries`
-3. Build the solution. The post-build step runs `build.bat`, which packs the mod into `RaftModpackCreatorNew.rmod` in the repository's root folder.
+   - Raft Mod Loader: `%AppData%\RaftModLoader`
+   - After a Raft update, start Raft once with the loader. It refreshes the copy of Raft's code that the project builds against.
+4. Build the solution. This creates `RaftModpackCreatorNew.rmod` in the repository folder.
 
-`build.bat` uses the name of the repository folder, so clone it into a folder named `RaftModpackCreatorNew`.
+| Folder | What's in it |
+| --- | --- |
+| `Core` | The modpack file format and saved settings |
+| `Mods` | Installing, loading and unloading mods |
+| `Online` | RaftModding and the public modpacks |
+| `World` | World profiles, joining servers and the changes to Raft's menus |
+| `UI` | The code behind the interface |
+| `ModpackTemplate` | Files that are put into every modpack |
+
+### User interface
+
+The interface uses Unity's UI Toolkit, styled with USS. It lives in its own Unity project, `ModpacksUI`:
+
+1. Open `ModpacksUI` with Unity 2021.3, the same release line Raft uses.
+2. Edit the layouts and styles in `Assets/UI`.
+3. Choose **Modpacks > Build UI Bundle**. This writes `modpacks_ui.assets` into the mod's `Assets` folder.
+4. Build the mod as described above.
+
+Raft's font and textures aren't part of this repository. The mod takes them from the running game.
 
 ## License
 

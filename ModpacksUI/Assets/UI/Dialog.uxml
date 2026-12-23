@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="overlay">
+        <ui:VisualElement class="window window--dialog tex-grunge">
+            <ui:Label name="title" class="text text--title-raft" />
+            <ui:VisualElement class="divider tex-divider" />
+            <ui:Label name="message" class="text message" />
+            <ui:ScrollView name="items" class="list list--dialog" />
+            <ui:VisualElement name="progress" class="progress">
+                <ui:VisualElement name="progress-value" class="progress__value" />
+            </ui:VisualElement>
+            <ui:VisualElement name="buttons" class="bar bar--footer bar--right" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

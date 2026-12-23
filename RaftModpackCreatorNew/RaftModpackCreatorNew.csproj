@@ -36,38 +36,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="ModpackCreatePage.cs" />
-    <Compile Include="RaftModpackCreator.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Properties\" />
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <ItemGroup>
     <None Include="modinfo.json" />
-    <None Include="packages.config" />
-    <None Include="Assemblies\System.Buffers.dll" />
-    <None Include="Assemblies\System.IO.Compression.FileSystem.dll" />
-    <None Include="Assemblies\System.IO.Compression.ZipFile.dll" />
-    <None Include="Assemblies\System.IO.Compression.dll" />
-    <None Include="Assemblies\System.Memory.dll" />
-    <None Include="Assets\modeditoritem.assets" />
-    <None Include="Assets\modlistitem.assets" />
-    <None Include="Assets\modpack.assets" />
-    <None Include="Assets\modpackcreatoreditmodpack.assets" />
-    <None Include="Assets\modpackcreatormessagebox.assets" />
-    <None Include="Assets\modpackcreatorsetupmodpackpanel.assets" />
-    <None Include="Assets\modpacks_hookedui.assets" />
-    <None Include="ModPackCreatorData\Modpacks.csfile" />
-    <None Include="ModPackCreatorData\banner.jpg" />
-    <None Include="ModPackCreatorData\data.txt" />
-    <None Include="ModPackCreatorData\icon.png" />
-    <None Include="ModPackCreatorData\modinfo.jsonfile" />
-    <None Include="ModPackCreatorData\modpackloader.assets" />
-    <None Include="ModPackCreatorData\packages.config" />
-    <None Include="ModPackCreatorData\rmoddata.txt" />
+    <None Include="Assets\modpacks_ui.assets" />
+    <None Include="ModpackTemplate\*" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="System.IO.Compression.dll">
+<HintPath>E:\Spiele\steamapps\common\Raft\Raft_Data/Managed\System.IO.Compression.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Assembly-CSharp.dll">
 <HintPath>$(AppData)\RaftModLoader\cache\publicizedAssemblies\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference><Reference Include="com.rlabrecque.steamworks.net.dll">
 <HintPath>$(AppData)\RaftModLoader\cache\publicizedAssemblies\com.rlabrecque.steamworks.net.dll</HintPath><Private>False</Private></Reference><Reference Include="FMODUnity.dll">

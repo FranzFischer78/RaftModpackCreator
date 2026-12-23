@@ -1,0 +1,436 @@
+/* Modpacks UI: matches Raft's own menus and the Raft Mod Loader menu.
+ *
+ * Sizes are for a 1920x1080 screen. RML lays its menu out on 800x600, so RML values are multiplied by 1.8.
+ * The font and textures belong to Raft and RML and are not part of this project. The mod takes them from the
+ * running game and sets them on the elements with a tex-* class.
+ */
+
+:root {
+    --tan: rgb(186, 161, 106);
+    --tan-soft: rgba(186, 161, 106, 0.39);
+    --tan-dim: rgb(151, 123, 78);
+    --brown: rgb(95, 57, 32);
+    --brown-soft: rgba(95, 57, 32, 0.78);
+    --brown-deep: rgb(77, 44, 22);
+    --text-shadow-brown: rgb(71, 37, 14);
+    --button-text: rgb(86, 63, 37);
+    --danger-text: rgb(78, 25, 9);
+
+    --tint-hover: rgb(210, 210, 210);
+    --tint-pressed: rgb(180, 180, 180);
+    --tint-load: rgb(155, 255, 160);
+    --tint-unload: rgb(255, 155, 160);
+}
+
+/* Layout */
+
+.fill {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.page {
+    position: absolute;
+    padding: 10px 18px 16px 18px;
+}
+
+.overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.bar {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bar--footer {
+    /* The last button has a gap on its right too. */
+    margin: 12px -12px 0 0;
+}
+
+.bar--right {
+    justify-content: flex-end;
+}
+
+.spacer {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.split {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.split__left {
+    width: 270px;
+    margin-right: 16px;
+}
+
+.split__right {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.split__right > .bar {
+    min-height: 40px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Text */
+
+.text {
+    margin: 0;
+    padding: 0;
+    color: var(--tan);
+    font-size: 22px;
+    text-shadow: 2px 2px 0 var(--text-shadow-brown);
+}
+
+.text--small {
+    font-size: 19px;
+}
+
+/* Window title in the mod loader menu */
+.text--title {
+    font-size: 31px;
+    text-shadow: 3px 3px 0 var(--brown);
+}
+
+/* Window title on Raft's own screens */
+.text--title-raft {
+    font-size: 37px;
+}
+
+.message {
+    margin-bottom: 10px;
+    white-space: normal;
+}
+
+.details {
+    flex-shrink: 0;
+    height: 47px;
+    margin-top: 10px;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.hint {
+    margin: -2px 0 8px 110px;
+    color: var(--tan-dim);
+    white-space: normal;
+}
+
+.label {
+    width: 110px;
+}
+
+.label--second {
+    width: auto;
+    margin: 0 12px 0 20px;
+}
+
+.column-title {
+    height: 40px;
+    margin-bottom: 8px;
+    -unity-text-align: middle-left;
+}
+
+.tab {
+    margin-right: 34px;
+    color: var(--tan-dim);
+}
+
+.tab:hover,
+.tab--selected {
+    color: var(--tan);
+}
+
+/* Window: light top edge, dark sides and a thick dark lip at the bottom */
+
+.window {
+    padding: 12px 18px 14px 18px;
+    border-width: 4px;
+    border-top-width: 5px;
+    border-bottom-width: 8px;
+    border-color: var(--brown);
+    border-top-color: var(--tan);
+    border-radius: 9px;
+    background-color: rgb(107, 80, 49);
+}
+
+.window--world {
+    width: 1000px;
+    height: 700px;
+}
+
+.window--dialog {
+    width: 640px;
+    max-height: 700px;
+}
+
+.divider {
+    flex-shrink: 0;
+    height: 7px;
+    margin: 6px 6px 10px 6px;
+}
+
+.close {
+    width: 29px;
+    height: 30px;
+}
+
+/* Lists */
+
+.list {
+    flex-grow: 1;
+    flex-shrink: 1;
+    padding: 8px;
+    background-color: var(--brown);
+    border-radius: 9px;
+}
+
+.list--dialog {
+    flex-grow: 0;
+    max-height: 330px;
+    padding: 10px 14px;
+}
+
+.columns {
+    flex-direction: row;
+    flex-shrink: 0;
+    padding: 0 32px 4px 21px;
+}
+
+.empty {
+    margin: 40px;
+    color: var(--tan-dim);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.row {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    height: 45px;
+    margin-bottom: 5px;
+    padding: 0 10px;
+    border-width: 3px;
+    border-bottom-width: 5px;
+    border-color: var(--brown-soft);
+    border-top-color: var(--tan-soft);
+    border-radius: 9px;
+    -unity-background-image-tint-color: rgb(255, 228, 206);
+}
+
+.row:hover {
+    border-top-color: var(--tan);
+}
+
+.row--selected,
+.row--selected:hover {
+    border-color: var(--tan);
+}
+
+.row--locked {
+    opacity: 0.6;
+}
+
+.row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.row__detail {
+    width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}
+
+.row__note {
+    margin-left: 12px;
+    color: var(--tan-dim);
+}
+
+/* Buttons */
+
+.button {
+    height: 47px;
+    margin: 0 12px 0 0;
+    padding: 0 22px;
+    color: var(--button-text);
+    font-size: 28px;
+    text-shadow: 1px 1px 0 rgba(231, 201, 144, 0.45);
+    -unity-text-align: middle-center;
+}
+
+.button--main {
+    min-width: 150px;
+}
+
+.button--danger {
+    color: var(--danger-text);
+}
+
+.button:hover,
+.close:hover {
+    -unity-background-image-tint-color: var(--tint-hover);
+}
+
+.button--load:hover {
+    -unity-background-image-tint-color: var(--tint-load);
+}
+
+.button--unload:hover {
+    -unity-background-image-tint-color: var(--tint-unload);
+}
+
+.button:active,
+.close:active {
+    -unity-background-image-tint-color: var(--tint-pressed);
+}
+
+.button:disabled {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    opacity: 0.45;
+}
+
+/* Used if a game update removes a texture, so buttons stay visible. */
+.no-texture {
+    background-color: rgb(173, 146, 96);
+    border-radius: 6px;
+}
+
+.option {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 30px;
+}
+
+.checkbox {
+    flex-shrink: 0;
+    width: 29px;
+    height: 26px;
+    margin-right: 10px;
+}
+
+.checkbox__mark {
+    width: 28px;
+    height: 28px;
+    display: none;
+}
+
+.checked .checkbox__mark {
+    display: flex;
+}
+
+/* Text fields */
+
+.field {
+    height: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.field--short {
+    width: 110px;
+}
+
+.field--search {
+    width: 250px;
+}
+
+.field > .unity-base-text-field__input {
+    margin: 0;
+    padding: 0 10px;
+    border-width: 2px;
+    border-color: var(--brown);
+    border-radius: 9px;
+    background-color: var(--brown);
+    color: var(--tan);
+    font-size: 21px;
+    -unity-text-align: middle-left;
+    --unity-cursor-color: rgb(233, 213, 172);
+    --unity-selection-color: rgba(186, 161, 106, 0.4);
+}
+
+.field > .unity-base-text-field__input:hover,
+.field > .unity-base-text-field__input:focus,
+.field:focus > .unity-base-text-field__input {
+    border-color: var(--tan-dim);
+}
+
+/* Progress bar */
+
+.progress {
+    height: 16px;
+    margin-top: 6px;
+    padding: 3px;
+    border-radius: 8px;
+    background-color: var(--brown-deep);
+}
+
+.progress__value {
+    width: 0;
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--tan);
+}
+
+/* Scrollbar */
+
+.unity-scroller--vertical {
+    width: 12px;
+    margin-left: 6px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.unity-scroller--vertical > .unity-scroller__low-button,
+.unity-scroller--vertical > .unity-scroller__high-button {
+    display: none;
+}
+
+.unity-scroller--vertical > .unity-scroller__slider {
+    width: 12px;
+    margin: 0;
+}
+
+.unity-scroller--vertical .unity-base-slider__tracker {
+    width: 12px;
+    border-width: 0;
+    border-radius: 6px;
+    background-color: var(--brown-deep);
+}
+
+.unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    width: 12px;
+    border-width: 0;
+    border-radius: 6px;
+    background-color: var(--tan);
+}
+
+.unity-scroller--vertical .unity-base-slider__dragger-border {
+    display: none;
+}

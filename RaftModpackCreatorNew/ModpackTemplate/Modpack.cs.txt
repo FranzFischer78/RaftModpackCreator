@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Linq;
+using HMLLibrary;
+using UnityEngine;
+
+/// <summary>
+/// The code inside every modpack file. It only tells the Modpacks mod that the player pressed Load or Unload,
+/// so old modpacks get new features and fixes without being made again.
+/// </summary>
+public class Modpack : Mod
+{
+    const string ModpacksSlug = "modpacks";
+
+    public IEnumerator Start()
+    {
+        while (!ModManagerPage.initialized)
+            yield return null;
+        if (Tell("OnModpackFileLoaded"))
+            yield break;
+
+        HNotify.Get().AddNotification(HNotify.NotificationType.normal, "Install or update the Modpacks mod to use " + name, 10, HNotify.ErrorSprite);
+        Debug.LogWarning("[" + name + "] This modpack needs version 2 of the Modpacks mod: https://www.raftmodding.com/mods/modpacks");
+        UnloadMod();
+    }
+
+    public void OnModUnload()
+    {
+        Tell("OnModpackFileUnloaded");
+    }
+
+    bool Tell(string message)
+    {
+        var modpacks = ModManagerPage.activeModInstances.FirstOrDefault(m => m != null && m.modlistEntry != null && m.slug == ModpacksSlug);
+        var method = modpacks == null ? null : modpacks.GetType().GetMethod(message);
+        if (method == null)
+            return false;
+        method.Invoke(modpacks, new object[] { modlistEntry.modinfo.modFile.Name });
+        return true;
+    }
+}

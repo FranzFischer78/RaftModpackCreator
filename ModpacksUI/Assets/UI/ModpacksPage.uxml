@@ -1,0 +1,73 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="browse" class="fill">
+        <ui:VisualElement class="bar">
+            <ui:Label name="tab-mine" text="My modpacks" class="text text--title tab" />
+            <ui:Label name="tab-public" text="Public modpacks" class="text text--title tab" />
+        </ui:VisualElement>
+        <ui:VisualElement class="divider tex-divider" />
+        <ui:VisualElement class="columns">
+            <ui:Label name="column-name" text="Modpack" class="text row__name" />
+            <ui:Label name="column-1" text="Mods" class="text row__detail" />
+            <ui:Label name="column-2" text="Version" class="text row__detail" />
+            <ui:Label name="column-3" text="Status" class="text row__detail" />
+        </ui:VisualElement>
+        <ui:ScrollView name="list" class="list" />
+        <ui:Label name="details" class="text text--small details" />
+        <ui:VisualElement name="footer-mine" class="bar bar--footer">
+            <ui:Label name="delete" text="Delete" class="button button--danger tex-button" />
+            <ui:Label name="duplicate" text="Copy" class="button tex-button" />
+            <ui:Label name="show-file" text="Show file" class="button tex-button" />
+            <ui:VisualElement class="spacer" />
+            <ui:Label name="new" text="New" class="button tex-button" />
+            <ui:Label name="edit" text="Edit" class="button tex-button" />
+            <ui:Label name="load" text="Load" class="button button--load button--main tex-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="footer-public" class="bar bar--footer">
+            <ui:Label name="open-folder" text="Open in browser" class="button tex-button" />
+            <ui:Label name="refresh" text="Refresh" class="button tex-button" />
+            <ui:VisualElement class="spacer" />
+            <ui:Label name="install" text="Install" class="button button--load button--main tex-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="editor" class="fill">
+        <ui:Label name="editor-title" text="New modpack" class="text text--title" />
+        <ui:VisualElement class="divider tex-divider" />
+        <ui:VisualElement class="bar">
+            <ui:Label text="Name" class="text label" />
+            <ui:TextField name="name" max-length="48" class="field spacer" />
+            <ui:Label text="Version" class="text label label--second" />
+            <ui:TextField name="version" max-length="12" class="field field--short" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bar">
+            <ui:Label text="Author" class="text label" />
+            <ui:TextField name="author" max-length="32" class="field spacer" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bar">
+            <ui:Label text="About" class="text label" />
+            <ui:TextField name="description" max-length="300" class="field spacer" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bar">
+            <ui:Label text="Sharing" class="text label" />
+            <ui:VisualElement name="download" class="option">
+                <ui:VisualElement class="checkbox tex-box"><ui:VisualElement class="checkbox__mark tex-check" /></ui:VisualElement>
+                <ui:Label text="Download mods" class="text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="included" class="option">
+                <ui:VisualElement class="checkbox tex-box"><ui:VisualElement class="checkbox__mark tex-check" /></ui:VisualElement>
+                <ui:Label text="Include mods in the file" class="text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="sharing-hint" class="text text--small hint" />
+        <ui:VisualElement class="bar">
+            <ui:Label name="count" class="text spacer" />
+            <ui:Label text="Search" class="text label--second" />
+            <ui:TextField name="search" class="field field--search" />
+        </ui:VisualElement>
+        <ui:ScrollView name="mods" class="list" />
+        <ui:VisualElement class="bar bar--footer">
+            <ui:VisualElement class="spacer" />
+            <ui:Label name="save" text="Save" class="button button--load button--main tex-button" />
+            <ui:Label name="cancel" text="Cancel" class="button tex-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="overlay">
+        <ui:VisualElement class="window window--world tex-grunge">
+            <ui:VisualElement class="bar">
+                <ui:Label name="title" text="Mods" class="text text--title-raft row__name" />
+                <ui:VisualElement name="close" class="close tex-close" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider tex-divider" />
+            <ui:VisualElement class="split">
+                <ui:VisualElement class="split__left">
+                    <ui:Label text="Use" class="text column-title" />
+                    <ui:ScrollView name="sources" class="list" />
+                </ui:VisualElement>
+                <ui:VisualElement class="split__right">
+                    <ui:VisualElement class="bar">
+                        <ui:Label name="count" class="text spacer" />
+                        <ui:Label name="search-label" text="Search" class="text label--second" />
+                        <ui:TextField name="search" class="field field--search" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="mods" class="list" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="hint" class="text text--small details" />
+            <ui:VisualElement class="bar bar--footer">
+                <ui:VisualElement class="spacer" />
+                <ui:Label name="save" text="Save" class="button button--main tex-button" />
+                <ui:Label name="cancel" text="Cancel" class="button tex-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
